@@ -1,0 +1,3 @@
+# Resources Service Dependencies
+-r ../shared/requirements.txt
+pymongo==4.6.0

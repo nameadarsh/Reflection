@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice - AI Interview Platform</title>
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        /* Body styling with mint theme */
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 25%, #a6e8c5 50%, #e9fff4 75%, #f8f9fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2c3034;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            border-right: 1px solid rgba(199, 245, 217, 0.5);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-header {
+            padding: 0 30px 40px;
+            border-bottom: 1px solid rgba(199, 245, 217, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .sidebar-header h2 {
+            color: #2c3034;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 15px;
+            color: #5a5f66;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #c7f5d9;
+            color: #2c3034;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+            color: #2c3034;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            background: #f8f9fb;
+            min-height: 100vh;
+        }
+
+        /* Search & Filter */
+        .search-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            padding: 12px 20px;
+            border-radius: 16px;
+            border: 1px solid #d0d4d9;
+            width: 100%;
+            outline: none;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            background: #f8f9fb;
+        }
+
+        .search-box input:focus {
+            border-color: #a6e8c5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(166, 232, 197, 0.2);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .category-filter label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 25px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        /* Difficulty selector button styling */
+        .radio-option label {
+            display: block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            user-select: none;
+            position: relative;
+        }
+
+        /* Selected state with smooth transition */
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+            color: #2c3034;
+            box-shadow: 0 2px 8px rgba(166, 232, 197, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Hover effect for difficulty buttons */
+        .radio-option label:hover {
+            color: #2c3034;
+            background: #c7f5d9;
+            transform: translateY(-1px);
+        }
+
+        .filter-dropdown select {
+            padding: 10px 20px;
+            border-radius: 16px;
+            border: 1px solid #d0d4d9;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3034;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .filter-dropdown select:focus {
+            border-color: #a6e8c5;
+            box-shadow: 0 0 0 3px rgba(166, 232, 197, 0.2);
+        }
+
+        /* Question List */
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Question card with smooth hover animation */
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            border-left: 4px solid #a6e8c5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeInSlide 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        /* Stagger animation delay for question cards */
+        .question-card:nth-child(1) { animation-delay: 0.1s; }
+        .question-card:nth-child(2) { animation-delay: 0.2s; }
+        .question-card:nth-child(3) { animation-delay: 0.3s; }
+        .question-card:nth-child(4) { animation-delay: 0.4s; }
+        .question-card:nth-child(n+5) { animation-delay: 0.5s; }
+
+        /* Smooth hover effect with highlight */
+        .question-card:hover {
+            transform: translateX(8px) translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            background: #e9fff4;
+            border-left-color: #c7f5d9;
+        }
+
+        /* Fade-in slide animation for question cards */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #a6e8c5;
+            min-width: 40px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            color: #2c3034;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-tag {
+            background: #e9fff4;
+            color: #2c3034;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: 1px solid #a6e8c5;
+        }
+
+        .difficulty {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 16px;
+            background: #c7f5d9;
+            color: #2c3034;
+        }
+
+        /* User Profile Section */
+        .user-profile {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #9D7FDB 0%, #B399E8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .search-filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .filter-dropdown select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<!-- Hidden data container for QA data -->
+<div id="qa-data" data-questions='{{ qa_data | tojson }}' style="display: none;"></div>
+
+<div class="container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>Practice</h2>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    Home
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('practice') }}" class="nav-link active">
+                    <span class="nav-icon">✏️</span>
+                    Practice
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('resources') }}" class="nav-link">
+                    <span class="nav-icon">📚</span>
+                    Resources
+                </a>
+            </li>
+        </ul>
+
+        <!-- <div class="user-profile">
+            <div class="user-info">
+                <h4>{% if user %}{{ user.name }}{% else %}Welcome Back!{% endif %}</h4>
+                <p>Ready to practice?</p>
+            </div>
+        </div> -->
+        
+        <!-- Profile and Logout Navigation -->
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 20px; padding-top: 20px;">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{{ url_for('profile') }}" class="nav-link">
+                        <span class="nav-icon">⚙️</span>
+                        Profile Settings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('logout') }}" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search questions...">
+            </div>
+
+            <div class="filter-group">
+                <div class="category-filter">
+                    <label>Category:</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="cat-all" name="category" value="all" checked>
+                            <label for="cat-all">All</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cat-technical" name="category" value="Technical">
+                            <label for="cat-technical">Technical</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cat-behavioral" name="category" value="Behavioral">
+                            <label for="cat-behavioral">Behavioral</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-dropdown">
+                    <select id="difficultyFilter">
+                        <option value="all">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="question-list" class="question-list"></div>
+    </main>
+</div>
+
+<script type="application/javascript">
+    document.addEventListener('DOMContentLoaded', () => {
+        // Get QA data from data attribute
+        const qaDataElement = document.getElementById('qa-data');
+        const questions = JSON.parse(qaDataElement.dataset.questions);
+
+        const questionList = document.getElementById('question-list');
+        const searchInput = document.getElementById('searchInput');
+        const categoryRadios = document.querySelectorAll('input[name="category"]');
+        const difficultyFilter = document.getElementById('difficultyFilter');
+
+        // Render Questions
+        function renderQuestions(filtered = questions) {
+            questionList.innerHTML = '';
+
+            if (!filtered.length) {
+                questionList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No questions match your criteria.</p>';
+                return;
+            }
+
+            filtered.forEach((q, i) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.dataset.questionId = i;
+                card.dataset.questionData = JSON.stringify(q);
+                
+                card.innerHTML = `
+                    <div class="question-main">
+                        <span class="question-number">${i + 1}.</span>
+                        <p class="question-text">${q.text}</p>
+                    </div>
+                    <div class="question-meta">
+                        <span class="category-tag">${q.category}</span>
+                        <span class="difficulty">${q.difficulty}</span>
+                    </div>
+                `;
+                
+                // Make question clickable
+                card.addEventListener('click', function() {
+                    // Store question data in sessionStorage
+                    sessionStorage.setItem('currentQuestion', JSON.stringify(q));
+                    sessionStorage.setItem('questionIndex', i);
+                    // Navigate to question detail page
+                    window.location.href = `/question/${i}`;
+                });
+                
+                questionList.appendChild(card);
+            });
+        }
+
+        // Search & Filter
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+            const selectedDifficulty = difficultyFilter.value;
+
+            const filtered = questions.filter(q =>
+                (selectedCategory === 'all' || q.category === selectedCategory) &&
+                (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) &&
+                (q.text.toLowerCase().includes(searchTerm) || q.category.toLowerCase().includes(searchTerm))
+            );
+
+            renderQuestions(filtered);
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        categoryRadios.forEach(radio => radio.addEventListener('change', applyFilters));
+        difficultyFilter.addEventListener('change', applyFilters);
+
+        renderQuestions(); // initial render
+    });
+</script>
+</body>
+</html>

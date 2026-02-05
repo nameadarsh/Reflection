@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <style>
+    /* ============================================
+       GLOBAL STYLES & RESET
+       ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    /* Body styling with mint theme */
+    body {
+      font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 25%, #a6e8c5 50%, #e9fff4 75%, #f8f9fb 100%);
+      color: #2c3034;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+      z-index: 1000;
+      background: rgba(231, 255, 244, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(199, 245, 217, 0.5);
+    }
+
+    .nav-btn {
+      padding: 14px 35px;
+      background: #f8f9fb;
+      border: 1px solid #d0d4d9;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3034;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      background: #c7f5d9;
+      border-color: #a6e8c5;
+    }
+
+    .nav-btn:last-child {
+      background: #c7f5d9;
+      color: #2c3034;
+      border: 2px solid #a6e8c5;
+    }
+
+    .active-page {
+      background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%) !important;
+      color: #2c3034 !important;
+      border: 2px solid #a6e8c5 !important;
+    }
+
+    /* Page content */
+    .page-content {
+      padding-top: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 50px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(199, 245, 217, 0.5);
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    h1 {
+      color: #2c3034;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #5a5f66;
+      font-size: 1rem;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d0d4d9;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      background: #f8f9fb;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #a6e8c5;
+      box-shadow: 0 0 0 3px rgba(166, 232, 197, 0.2);
+      outline: none;
+      background: white;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+      color: #2c3034;
+      padding: 16px 40px;
+      border: 1px solid #a6e8c5;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #a6e8c5 0%, #c7f5d9 100%);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Flash messages */
+    .flash-message {
+      margin-bottom: 20px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .flash-success {
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+    }
+
+    .flash-error {
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="{{ url_for('about') }}" class="nav-btn">About Us</a>
+    <a href="{{ url_for('testimonials') }}" class="nav-btn">Testimonials</a>
+    <a href="{{ url_for('privacy') }}" class="nav-btn">Privacy Policy</a>
+    <a href="{{ url_for('contact') }}" class="nav-btn active-page">Contact Us</a>
+    <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+  </nav>
+
+ 
+  <div class="page-content">
+    <div class="container">
+      <h1>Get in Touch</h1>
+      <p>We’d love to hear from you! Have a question, feedback, or idea? Fill out the form below and our team will get back to you shortly.</p>
+
+      
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-message {{ 'flash-success' if category=='success' else 'flash-error' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      
+      <form action="/contact" method="POST">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

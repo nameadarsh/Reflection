@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Reflection</title>
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        /* Body styling with mint theme */
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 25%, #a6e8c5 50%, #e9fff4 75%, #f8f9fb 100%);
+            color: #2c3034;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(231, 255, 244, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(199, 245, 217, 0.5);
+        }
+
+        .nav-btn {
+            padding: 14px 35px;
+            background: #f8f9fb;
+            border: 1px solid #d0d4d9;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3034;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            background: #c7f5d9;
+            border-color: #a6e8c5;
+        }
+
+        .nav-btn:last-child {
+            background: #c7f5d9;
+            color: #2c3034;
+            border: 2px solid #a6e8c5;
+        }
+
+        .active-page {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%) !important;
+            color: #2c3034 !important;
+            border: 2px solid #a6e8c5 !important;
+        }
+
+        /* Page content area */
+        .page-content {
+            padding-top: 140px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 60px 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(199, 245, 217, 0.5);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        h1 {
+            color: #2c3034;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #2c3034;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(166, 232, 197, 0.5);
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #5a5f66;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin-left: 0;
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #e9fff4;
+            border-radius: 16px;
+            border-left: 4px solid #a6e8c5;
+            transition: all 0.2s ease;
+        }
+
+        li:hover {
+            background: #c7f5d9;
+            transform: translateX(5px);
+            border-left-color: #c7f5d9;
+        }
+
+        li svg {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            fill: #7C3AED;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="{{ url_for('about') }}" class="nav-btn active-page">About Us</a>
+        <a href="{{ url_for('testimonials') }}" class="nav-btn">Testimonials</a>
+        <a href="{{ url_for('privacy') }}" class="nav-btn">Privacy Policy</a>
+        <a href="{{ url_for('contact') }}" class="nav-btn">Contact Us</a>
+        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <h1>About Reflection</h1>
+            <p>Welcome to <strong>Reflection</strong> – your personal AI-powered companion for interview preparation. We understand that preparing for an interview can be stressful, time-consuming, and sometimes overwhelming. That's why we've created a platform that takes the guesswork out of preparation and helps you focus on what really matters: showcasing your skills and landing your dream job.</p>
+
+            <p>With Reflection, all you need to do is upload your <strong>resume</strong> and the <strong>job description</strong> for the role you’re targeting. Our intelligent system analyzes your profile and the requirements of the position to generate a set of <strong>customized interview questions</strong> just for you. No generic questions – only ones that truly help you grow.</p>
+
+            <h2>Why You'll Love It</h2>
+            <ul>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1 17l-5-5 1.414-1.414L11 14.172l7.586-7.586L20 8l-9 9z"/></svg>
+                    <strong>Smart & Personalized:</strong> Questions are tailored specifically to your resume and job description.
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1 17l-5-5 1.414-1.414L11 14.172l7.586-7.586L20 8l-9 9z"/></svg>
+                    <strong>Analysis of Strengths & Weaknesses:</strong> Receive insightful feedback on your strengths and areas for improvement, helping you focus your preparation where it matters most.
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1 17l-5-5 1.414-1.414L11 14.172l7.586-7.586L20 8l-9 9z"/></svg>
+                    <strong>Simple & Intuitive:</strong> A clean and engaging interface makes preparation stress-free and enjoyable.
+                </li>
+            </ul>
+
+            <h2>Our Mission</h2>
+            <p>At Reflection, we believe everyone deserves the chance to shine in their interviews. Our mission is to provide an intelligent, personalized, and user-friendly platform that empowers candidates to approach interviews with confidence and clarity. With Reflection, you’re not just practicing—you’re preparing strategically for success.</p>
+
+            <p>Whether you’re a fresh graduate stepping into the professional world, or an experienced professional aiming for your next big role, Reflection adapts to your needs and helps you perform at your best.</p>
+        </div>
+    </div>
+</body>
+</html>

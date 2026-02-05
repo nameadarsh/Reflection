@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Reflection</title>
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        /* Body styling with mint theme */
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 25%, #a6e8c5 50%, #e9fff4 75%, #f8f9fb 100%);
+            color: #2c3034;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           NAVIGATION BAR
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(231, 255, 244, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(199, 245, 217, 0.5);
+        }
+
+        .nav-btn {
+            padding: 14px 35px;
+            background: #f8f9fb;
+            border: 1px solid #d0d4d9;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3034;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            background: #c7f5d9;
+            border-color: #a6e8c5;
+        }
+
+        .active-page {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%) !important;
+            color: #2c3034 !important;
+            border: 2px solid #a6e8c5 !important;
+        }
+
+        /* ============================================
+           PAGE CONTENT AREA
+           ============================================ */
+        .page-content {
+            padding-top: 140px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 60px 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(199, 245, 217, 0.5);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typography */
+        h1 {
+            color: #2c3034;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #2c3034;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(166, 232, 197, 0.5);
+        }
+
+        h3 {
+            color: #2c3034;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding-left: 15px;
+            border-left: 4px solid #a6e8c5;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #5a5f66;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            color: #5a5f66;
+        }
+
+        strong {
+            color: #2c3034;
+        }
+
+        /* Last updated section */
+        .last-updated {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .page-content {
+                padding-top: 120px;
+            }
+
+            .container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="{{ url_for('about') }}" class="nav-btn">About Us</a>
+        <a href="{{ url_for('testimonials') }}" class="nav-btn">Testimonials</a>
+        <a href="{{ url_for('privacy') }}" class="nav-btn active-page">Privacy Policy</a>
+        <a href="{{ url_for('contact') }}" class="nav-btn">Contact Us</a>
+        <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            
+            <p>At Reflection, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our AI-powered interview preparation platform.</p>
+
+            <h2>1. Information We Collect</h2>
+            
+            <h3>1.1 OAuth Authentication Data</h3>
+            <p>When you sign in using OAuth providers (Google or GitHub), we collect:</p>
+            <ul>
+                <li>Your name and email address</li>
+                <li>Profile picture (if available)</li>
+                <li>OAuth provider identifier</li>
+            </ul>
+
+            <h3>1.2 Uploaded Documents</h3>
+            <p>We process the following documents you upload:</p>
+            <ul>
+                <li><strong>Resume/CV:</strong> Personal information is automatically removed before processing</li>
+                <li><strong>Job Description:</strong> Used to generate personalized interview questions</li>
+            </ul>
+
+            <h3>1.3 Usage Data</h3>
+            <p>We may collect information about how you interact with our platform, including:</p>
+            <ul>
+                <li>Questions answered and practice sessions</li>
+                <li>Feedback and analysis results</li>
+                <li>Platform usage patterns</li>
+            </ul>
+
+            <h2>2. How We Use Your Information</h2>
+            <p>We use your information to:</p>
+            <ul>
+                <li>Generate personalized interview questions based on your resume and job description</li>
+                <li>Provide AI-powered analysis and feedback on your answers</li>
+                <li>Improve our services and user experience</li>
+                <li>Communicate with you about your account and our services</li>
+            </ul>
+
+            <h2>3. Data Security</h2>
+            <p>We implement industry-standard security measures to protect your data:</p>
+            <ul>
+                <li>All data is encrypted in transit using HTTPS</li>
+                <li>Personal information is automatically removed from resumes before processing</li>
+                <li>OAuth authentication ensures your credentials are never stored on our servers</li>
+                <li>Regular security audits and updates</li>
+            </ul>
+
+            <h2>4. Data Sharing</h2>
+            <p>We do not sell, trade, or rent your personal information to third parties. We may share data only in the following circumstances:</p>
+            <ul>
+                <li>With your explicit consent</li>
+                <li>To comply with legal obligations</li>
+                <li>To protect our rights and prevent fraud</li>
+            </ul>
+
+            <h2>5. Your Rights</h2>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access your personal data</li>
+                <li>Request correction of inaccurate data</li>
+                <li>Request deletion of your account and data</li>
+                <li>Opt-out of certain data processing activities</li>
+            </ul>
+
+            <h2>6. Cookies and Tracking</h2>
+            <p>We use session cookies to maintain your login state. These cookies are essential for platform functionality and are automatically deleted when you log out.</p>
+
+            <h2>7. Third-Party Services</h2>
+            <p>Our platform integrates with OAuth providers (Google, GitHub) for authentication. Please review their privacy policies to understand how they handle your data.</p>
+
+            <h2>8. Children's Privacy</h2>
+            <p>Our services are not intended for users under the age of 13. We do not knowingly collect information from children.</p>
+
+            <h2>9. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on this page and updating the "Last Updated" date.</p>
+
+            <h2>10. Contact Us</h2>
+            <p>If you have questions about this Privacy Policy or our data practices, please contact us through our <a href="{{ url_for('contact') }}" style="color: #6B46C1; text-decoration: none;">Contact Us</a> page.</p>
+
+            <div class="last-updated">
+                <p>This Privacy Policy is effective as of December 2025.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

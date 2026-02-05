@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Detail - AI Interview Platform</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <style>
+        /* ============================================
+           GLOBAL STYLES & RESET
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        /* Body styling with mint theme */
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 25%, #a6e8c5 50%, #e9fff4 75%, #f8f9fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2c3034;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            border-right: 1px solid rgba(199, 245, 217, 0.5);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-header {
+            padding: 0 30px 40px;
+            border-bottom: 1px solid rgba(199, 245, 217, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .sidebar-header h2 {
+            color: #2c3034;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 15px;
+            color: #5a5f66;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #c7f5d9;
+            color: #2c3034;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+            color: #2c3034;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            background: #f8f9fa;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-button {
+            background: transparent;
+            color: #a6e8c5;
+            border: 1px solid #a6e8c5;
+            padding: 10px 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            background: #a6e8c5;
+            color: #2c3034;
+            transform: translateX(-4px) scale(1.02);
+        }
+
+        .back-arrow {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover .back-arrow {
+            transform: translateX(-2px);
+        }
+
+        /* Content Area */
+        .content-wrapper {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Content grid layout - responsive two-column for question and answer */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Full-width grid for analysis section */
+        .content-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        /* Card Styles with fade-in animation */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* Card hover effect */
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Fade-in animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+            color: #2c3034;
+            padding: 24px 30px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1));
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        /* Question Section */
+        .question-display {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3034;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            padding: 24px;
+            background: linear-gradient(135deg, #e9fff4 0%, #c7f5d9 100%);
+            border-radius: 16px;
+            border-left: 4px solid #a6e8c5;
+        }
+
+        .meta-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-category {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .badge-difficulty {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+
+        /* Answer Input Section */
+        .input-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Answer textarea - standard height for side-by-side layout */
+        .answer-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 18px;
+            border: 1px solid #d0d4d9;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            resize: vertical;
+            transition: all 0.2s ease;
+            background: #f8f9fb;
+            line-height: 1.6;
+        }
+
+        .answer-textarea:focus {
+            border-color: #a6e8c5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(166, 232, 197, 0.2);
+        }
+
+        .answer-textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .submit-section {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .char-count {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #c7f5d9 0%, #a6e8c5 100%);
+            color: #2c3034;
+            border: 1px solid #a6e8c5;
+            border-radius: 16px;
+            padding: 14px 32px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .record-controls {
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+            }
+
+            .mic-button {
+            background-color: #eee;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            }
+
+            .mic-button.recording {
+            background-color: #ff6b6b;
+            color: white;
+            }
+
+        /* Analysis Section - full width below question */
+        .analysis-container {
+            min-height: 200px;
+        }
+
+        .analysis-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+
+        .placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .placeholder-text {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .analysis-results {
+            padding: 10px 0;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .score-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #065f46;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: #047857;
+        }
+
+        .score-total {
+            font-size: 24px;
+            color: #059669;
+        }
+
+        .feedback-section {
+            margin-bottom: 24px;
+        }
+
+        .feedback-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .feedback-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-item:hover {
+            transform: translateX(4px);
+        }
+
+        .feedback-icon {
+            margin-right: 12px;
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feedback-item.positive {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            color: #065f46;
+            border-left: 3px solid #10b981;
+        }
+
+        .feedback-item.warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .feedback-item.negative {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border-left: 3px solid #ef4444;
+        }
+
+        .overall-assessment {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .assessment-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #5b21b6;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .assessment-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #6d28d9;
+        }
+
+        /* Loading State */
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Feedback Messages with fade-in animation */
+        .feedback-message {
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        /* Slide down animation for messages */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Fade-in animation for analysis results */
+        .analysis-results {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Fade-in for feedback items */
+        .feedback-item {
+            animation: fadeInSlide 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .feedback-item:nth-child(1) { animation-delay: 0.1s; }
+        .feedback-item:nth-child(2) { animation-delay: 0.2s; }
+        .feedback-item:nth-child(3) { animation-delay: 0.3s; }
+        .feedback-item:nth-child(n+4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feedback-message.success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .feedback-message.error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        /* User Profile Section */
+        .user-profile {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #9D7FDB 0%, #B399E8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .content-wrapper {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Practice</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('practice') }}" class="nav-link active">
+                        <span class="nav-icon">✏️</span>
+                        Practice
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('resources') }}" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        Resources
+                    </a>
+                </li>
+            </ul>
+
+            <!-- <div class="user-profile">
+                <div class="user-info">
+                    <h4>{% if user %}{{ user.name }}{% else %}Welcome Back!{% endif %}</h4>
+                    <p>Ready to practice?</p>
+                </div>
+            </div> -->
+            
+            <!-- Profile and Logout Navigation -->
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 20px; padding-top: 20px;">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{{ url_for('profile') }}" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            Profile Settings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('logout') }}" class="nav-link">
+                            <span class="nav-icon">🚪</span>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header with Back Button -->
+            <div class="header-bar">
+                <button id="back-to-questions" class="back-button">
+                    <span class="back-arrow">←</span>
+                    Back to Practice
+                </button>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-wrapper">
+                <h1 class="page-title">Interview Question Practice</h1>
+                
+                <!-- Question and Answer Grid (Top Row) -->
+                <div class="content-grid">
+                    <!-- Question Card -->
+                    <div class="card">
+                        <div class="card-header">Question</div>
+                        <div class="card-body">
+                            <div class="question-display" id="question-text">
+                                Loading question...
+                            </div>
+                            <div class="meta-badges">
+                                <span class="badge badge-category" id="question-category">
+                                    <span>Category</span>
+                                </span>
+                                <span class="badge badge-difficulty" id="question-difficulty">
+                                    <span>Difficulty</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Answer Input Card (Next to Question) -->
+                   <div class="card">
+                        <div class="card-header">Your Answer</div>
+                        <div class="card-body">
+                            <label class="input-label" for="user-answer">
+                                Type your detailed answer below:
+                            </label>
+                            <textarea 
+                                id="user-answer" 
+                                class="answer-textarea" 
+                                placeholder="Share your thoughts, experiences, and approach to answering this question. Be specific and provide examples where relevant.">
+                            </textarea>
+                            <div class="record-controls">
+                                <button id="mic-button" class="mic-button" title="Record answer">
+                                    🎙️
+                                </button>
+                            </div>
+                            <div class="submit-section">
+                                <span class="char-count" id="char-count">0 characters</span>
+                                <div class="button-group">
+                                    <button id="submit-answer" class="submit-button">
+                                        <span>Submit Answer</span>
+                                        <span>→</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="answer-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Analysis Card (Below Question, Full Width) -->
+                <div class="content-grid full">
+                    <div class="card">
+                        <div class="card-header">AI-Powered Analysis & Feedback</div>
+                        <div class="card-body">
+                            <div id="analysis-display" class="analysis-container">
+                                <div class="analysis-placeholder">
+                                    <div class="placeholder-icon">◈</div>
+                                    <div class="placeholder-text">
+                                        Submit your answer to receive detailed AI-powered feedback and personalized improvement suggestions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Global state
+        let currentQuestion = null;
+        let mediaRecorder;
+        let audioChunks = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestionData();
+            setupEventListeners();
+            setupCharacterCount();
+            setupSpeechToText();
+        });
+        // ===============================
+        // 🎤 Speech-to-Text Setup
+        // ===============================
+        function setupSpeechToText() {
+            const micButton = document.getElementById('mic-button');
+            const originalHTML = micButton.innerHTML;
+            micButton.addEventListener('click', async () => {
+                if (mediaRecorder && mediaRecorder.state === "recording") {
+                    // Stop recording
+                    mediaRecorder.stop();
+                    micButton.classList.remove('recording');
+                    micButton.textContent = '🎙️';
+                } else {
+                    try {
+                        // Request mic access
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
+                        audioChunks = [];
+
+                        // Collect audio data
+                        mediaRecorder.ondataavailable = e => {
+                            if (e.data.size > 0) audioChunks.push(e.data);
+                        };
+
+                        // When recording stops → send to backend
+                        mediaRecorder.onstop = async () => {
+                            const micButton = document.getElementById('mic-button');
+                            micButton.innerHTML = '<div class="loading-spinner"></div>';
+                            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                            const formData = new FormData();
+                            formData.append('file', blob, 'recorded_audio.webm');
+
+                            try {
+                                const response = await fetch('/api/speech-to-text', {
+                                    method: 'POST',
+                                    body: formData
+                                });
+                                const data = await response.json();
+
+                                if (data.transcript) {
+                                    const textarea = document.getElementById('user-answer');
+                                    textarea.value = data.transcript;
+                                    showFeedback('Voice transcription successful!', 'success');
+                                } else {
+                                    showFeedback('Transcription error: ' + (data.error || 'Unknown issue'), 'error');
+                                }
+                            } catch (err) {
+                                alert('Error sending audio: ' + err.message);
+                            }finally {
+                                // Reset button
+                                micButton.innerHTML = originalHTML;
+                                micButton.classList.remove('recording');
+                            }
+                        };
+
+                        // Start recording
+                        mediaRecorder.start();
+                        micButton.classList.add('recording');
+                        micButton.textContent = '⏹️';
+                        showFeedback('Recording... Click again to stop.', 'info');
+                    } catch (err) {
+                        alert('Microphone access denied or unavailable.');
+                    }
+                }
+            });
+        }
+        // Load question data from sessionStorage
+        function loadQuestionData() {
+            const questionData = sessionStorage.getItem('currentQuestion');
+            
+            if (questionData) {
+                currentQuestion = JSON.parse(questionData);
+                displayQuestion(currentQuestion);
+            } else {
+                showError('No question data found. Please go back and select a question.');
+            }
+        }
+
+        // Display question data
+        function displayQuestion(question) {
+            document.getElementById('question-text').textContent = question.text;
+            
+            const categoryElement = document.getElementById('question-category');
+            categoryElement.innerHTML = `<span>${question.category || 'General'}</span>`;
+            
+            const difficultyElement = document.getElementById('question-difficulty');
+            difficultyElement.innerHTML = `<span>${question.difficulty || 'Medium'}</span>`;
+        }
+
+        // Setup character count
+        function setupCharacterCount() {
+            const textarea = document.getElementById('user-answer');
+            const charCount = document.getElementById('char-count');
+            
+            textarea.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = `${count} character${count !== 1 ? 's' : ''}`;
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Back button
+            document.getElementById('back-to-questions').onclick = function() {
+                window.location.href = '/practice';
+            };
+
+            // Submit answer button
+            document.getElementById('submit-answer').onclick = function() {
+                submitAnswer();
+            };
+
+            // Ctrl+Enter to submit
+            document.getElementById('user-answer').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    submitAnswer();
+                }
+            });
+        }
+
+        // Submit answer for analysis
+        async function submitAnswer() {
+            const userAnswer = document.getElementById('user-answer').value.trim();
+            if (!userAnswer) {
+                showFeedback('Please enter an answer before submitting.', 'error');
+                return;
+            }
+
+            if (!currentQuestion) {
+                showFeedback('Question data not found.', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-answer');
+            const originalHTML = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<div class="loading-spinner"></div><span>Analyzing...</span>';
+            submitBtn.disabled = true;
+
+            try {
+                // Send to backend for analysis
+                const response = await fetch('/api/practice/analyze-answer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        question: currentQuestion.text,
+                        user_answer: userAnswer,
+                        category: currentQuestion.category,
+                        difficulty: currentQuestion.difficulty
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayAnalysis(data.analysis);
+                    showFeedback('Analysis completed successfully!', 'success');
+                } else {
+                    throw new Error(data.error || 'Analysis failed');
+                }
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showFeedback('Failed to analyze answer: ' + error.message, 'error');
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Display analysis results
+        function displayAnalysis(analysis) {
+            const analysisDisplay = document.getElementById('analysis-display');
+            
+            let html = '<div class="analysis-results">';
+            
+            // Score display
+            if (analysis.score !== undefined) {
+                html += `
+                    <div class="score-display">
+                        <div class="score-label">Your Score</div>
+                        <div class="score-value">
+                            ${analysis.score}<span class="score-total">/10</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Strengths
+            if (analysis.strengths && analysis.strengths.length > 0) {
+                html += '<div class="feedback-section">';
+                html += '<div class="feedback-title">Strengths</div>';
+                analysis.strengths.forEach(strength => {
+                    html += `
+                        <div class="feedback-item positive">
+                            <span class="feedback-icon">✓</span>
+                            <span>${strength}</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // Areas for Improvement
+            if (analysis.improvements && analysis.improvements.length > 0) {
+                html += '<div class="feedback-section">';
+                html += '<div class="feedback-title">Areas for Improvement</div>';
+                analysis.improvements.forEach(improvement => {
+                    html += `
+                        <div class="feedback-item warning">
+                            <span class="feedback-icon">!</span>
+                            <span>${improvement}</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // General Feedback
+            if (analysis.feedback && analysis.feedback.length > 0) {
+                html += '<div class="feedback-section">';
+                html += '<div class="feedback-title">Detailed Feedback</div>';
+                analysis.feedback.forEach(item => {
+                    let itemClass = 'positive';
+                    let icon = '✓';
+                    
+                    const itemLower = item.toLowerCase();
+                    if (itemLower.includes('could') || itemLower.includes('consider') || itemLower.includes('try')) {
+                        itemClass = 'warning';
+                        icon = '!';
+                    } else if (itemLower.includes('missing') || itemLower.includes('lacking') || itemLower.includes('needs')) {
+                        itemClass = 'negative';
+                        icon = '×';
+                    }
+                    
+                    html += `
+                        <div class="feedback-item ${itemClass}">
+                            <span class="feedback-icon">${icon}</span>
+                            <span>${item}</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            // Overall Assessment
+            if (analysis.overall) {
+                html += `
+                    <div class="overall-assessment">
+                        <div class="assessment-label">Overall Assessment</div>
+                        <div class="assessment-text">${analysis.overall}</div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            analysisDisplay.innerHTML = html;
+        }
+
+        // Show feedback message
+        function showFeedback(message, type) {
+            const feedbackDiv = document.getElementById('answer-feedback');
+            feedbackDiv.className = `feedback-message ${type}`;
+            feedbackDiv.textContent = message;
+            feedbackDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                feedbackDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        // Show error message
+        function showError(message) {
+            const questionText = document.getElementById('question-text');
+            questionText.innerHTML = `<div class="feedback-message error">${message}</div>`;
+        }
+    </script>
+</body>
+</html>
